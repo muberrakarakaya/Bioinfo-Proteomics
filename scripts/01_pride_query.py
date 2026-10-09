@@ -1,6 +1,11 @@
 #!/usr/bin/env python
 """
-01_pride_query.py -- Search PRIDE database by protein accession.
+01_pride_query.py -- Search PRIDE projects by protein accession.
+
+Uses PRIDE API v2 endpoint: /search/projects
+The protein accession is passed as a keyword.
+
+Reference: https://www.ebi.ac.uk/pride/ws/archive/v2/docs/api-guide.html
 
 Usage:
     python scripts/01_pride_query.py
@@ -11,9 +16,13 @@ import requests
 
 
 def search_pride_by_protein(protein_accession, max_results=10):
-    """Search PRIDE by protein accession."""
-    url = "https://www.ebi.ac.uk/pride/ws/archive/v2/search/protein"
-    params = {"keyword": protein_accession, "pageSize": max_results}
+    """Search PRIDE projects mentioning a protein accession."""
+    url = "https://www.ebi.ac.uk/pride/ws/archive/v2/search/projects"
+    params = {
+        "keyword": protein_accession,
+        "pageSize": max_results,
+        "page": 0,
+    }
 
     try:
         response = requests.get(url, params=params, timeout=30)
@@ -21,12 +30,13 @@ def search_pride_by_protein(protein_accession, max_results=10):
         data = response.json()
 
         results = []
-        embedded = data.get("_embedded", {})
-        for proj in embedded.get("compactprojects", []):
-            results.append({
-                "accession": proj.get("accession", "N/A"),
-                "title": proj.get("title", "N/A"),
-            })
+        # /search/projects returns a JSON array directly
+        if isinstance(data, list):
+            for proj in data[:max_results]:
+                results.append({
+                    "accession": proj.get("accession", "N/A"),
+                    "title": proj.get("title", "N/A"),
+                })
         return results
 
     except requests.exceptions.RequestException as e:
@@ -36,14 +46,16 @@ def search_pride_by_protein(protein_accession, max_results=10):
 
 def main():
     protein = sys.argv[1] if len(sys.argv) > 1 else "P04637"
-    print(f"Searching PRIDE for {protein}...\n")
+    print(f"Searching PRIDE projects for {protein}...\n")
 
     results = search_pride_by_protein(protein, max_results=10)
 
     if results:
-        print(f"Experiments found: {len(results)}\n")
+        print(f"Projects found: {len(results)}\n")
+        print(f"{'#':<3} {'Accession':<12} {'Title':<60}")
+        print("-" * 80)
         for i, r in enumerate(results, 1):
-            print(f"{i}. {r['accession']} -- {r['title'][:80]}")
+            print(f"{i:<3} {r['accession']:<12} {r['title'][:60]}")
     else:
         print("No results found or API error occurred.")
 
