@@ -11,7 +11,7 @@ Started: 10 Oct 2026
 
 | Day | Topic | Done | Date |
 |-----|-------|------|------|
-| 1 | Databases overview + setup | [x] | 10 Oct 2026 |
+| 1 | Databases overview + setup | [x] | 9 Oct 2026 |
 | 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
 | 3 | Web tools (LFQ-Analyst, STRING) | [ ] | -- |
 | 4 | Import + QC + normalization | [ ] | -- |
