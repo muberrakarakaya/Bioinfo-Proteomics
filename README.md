@@ -1,28 +1,29 @@
-# Bioinfo-Proteomics
+# Bioinfo-Proteomics -- Study Notes
 
-A 7-day low-RAM learning program covering proteomics databases,
-web tools, and code-based analysis.
+Private learning repo. Not for public until finished.
 
-## Roadmap
+Platform: macOS Apple Silicon, Conda + Rosetta 2
+Started: 10 Oct 2026
 
-| Day | Topic | Folder | Status |
-|-----|-------|--------|--------|
-| 1 | Setup + database tour | `00-foundations/` | [ ] |
-| 2 | PRIDE / PX query + download | `01-databases/` | [ ] |
-| 3 | LFQ-Analyst, MSAID, CURTAIN | `02-web-tools/` | [ ] |
-| 4 | Import + QC + normalization | `03-code-analyze/01-03/` | [ ] |
-| 5 | Differential expression with limma | `03-code-analyze/04/` | [ ] |
-| 6 | GO enrichment + visualization | `03-code-analyze/05-06/` | [ ] |
-| 7 | Final report + renv.lock | `reports/` | [ ] |
+---
 
-## Quick Start
+## Progress
 
-    git clone https://github.com/muberrakarakaya/Bioinfo-Proteomics.git
-    cd Bioinfo-Proteomics
-    bash scripts/00_setup.sh
-    conda activate proteomics
+| Day | Topic | Done | Date |
+|-----|-------|------|------|
+| 1 | Databases overview + setup | [x] | 10 Oct 2026 |
+| 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
+| 3 | Web tools (LFQ-Analyst, STRING) | [ ] | -- |
+| 4 | Import + QC + normalization | [ ] | -- |
+| 5 | Differential expression | [ ] | -- |
+| 6 | Enrichment + visualization | [ ] | -- |
+| 7 | Report + renv.lock | [ ] | -- |
 
-## Databases Used
+---
+
+## Day 1 -- Databases Overview + Setup (10 Oct 2026)
+
+### Checked
 
 - PRIDE -- https://www.ebi.ac.uk/pride
 - ProteomeXchange -- https://proteomecentral.proteomexchange.org
@@ -30,15 +31,162 @@ web tools, and code-based analysis.
 - PeptideAtlas -- https://www.peptideatlas.org
 - ProteomicsDB -- https://www.proteomicsdb.org
 
-## Web Tools Used
+### What each gives
+
+| Database | Content |
+|---|---|
+| PRIDE | Raw MS/MS spectra, peptide/protein IDs, PTMs, metadata |
+| ProteomeXchange | Aggregator of PRIDE + MassIVE + PeptideAtlas + jPOST + iProX |
+| MaxQB | MaxQuant-processed datasets, expression atlas (11 cell lines, 26 mouse tissues) |
+| PeptideAtlas | Curated peptide/protein catalogs, PTM coverage |
+| ProteomicsDB | Human proteome expression (iBAQ, Top3) |
+
+### What I can use them for
+
+- **PRIDE** -- find datasets by protein/species, download raw files
+- **ProteomeXchange** -- cross-repo search, get FTP URLs, PROXI API for metadata
+- **MaxQB** -- compare protein expression across tissues/cell lines
+- **PeptideAtlas** -- check protein coverage, PTM catalogs
+- **ProteomicsDB** -- tissue-level expression baseline
+
+### Setup
+
+    conda create -n proteomics -c conda-forge -c bioconda \
+      python=3.11 pandas numpy matplotlib seaborn scipy \
+      pyteomics pyopenms requests \
+      r-base=4.3 r-essentials \
+      bioconductor-msnbase bioconductor-limma \
+      bioconductor-msstats bioconductor-qfeatures
+
+Apple Silicon: needed CONDA_SUBDIR=osx-64 + Rosetta 2.
+
+### Tested
+
+- Python imports: OK
+- R MSnbase + limma: OK
+- pyOpenMS in-silico trypsin digestion of BSA
+  - BSA = 607 aa
+  - Trypsin digest = 82 peptides
+  - Filtered to 7-40 aa = 42 peptides
+  - First peptide mass: WVTFISLLLLFSSAYSR = 2002.0928 Da
+
+---
+
+## Day 2 -- PRIDE v3 + ProteomeXchange (10 Oct 2026)
+
+### Checked
+
+- PRIDE v3 API: https://www.ebi.ac.uk/pride/ws/archive/v3/
+- Swagger UI: https://www.ebi.ac.uk/pride/ws/archive/v3/swagger-ui.html
+- ProteomeXchange PROXI: https://proteomecentral.proteomexchange.org/api/proxi/v0.1
+
+### What each endpoint gives
+
+| Endpoint | Returns |
+|---|---|
+| `/proteins/search?accession=X` | `[{id, proteinAccession, projects[]}]` |
+| `/search/projects?keyword=X` | `[{accession, title, ...}]` |
+| `/projects/{PXD}` | Project metadata (title, species, instrument, date) |
+| `/projects/{PXD}/files` | File listing |
+| PROXI `/datasets/{PXD}` | Aggregated metadata + FTP URL |
+
+### What I can use them for
+
+- **Find all projects with a protein** -- `/proteins/search`
+- **Find projects by keyword** -- `/search/projects`
+- **Get FTP download URL** -- PROXI or PRIDE project page
+- **Bulk download** -- FTP via `wget -r -np -nH --cut-dirs=5`
+- **Automate** -- `pridepy` CLI (pip install pridepy)
+
+### Deprecated (do not use)
+
+- BioMart `prideMart.do` -- retired, 404
+- v2 `/proteinevidences` -- 404, use v3 `/proteins/search`
+
+### Tested
+
+- TP53 (P04637) -> 169 PRIDE projects
+- First 5 titles fetched:
+  - PXD002270 -- "An impaired respiratory electron chain triggers retrograde r..."
+  - PXD003698 -- "Identification of CDK8 and CDK19 substrates..."
+  - PXD005285 -- "SMAD2/3 interactome in human pluripotent stem cells"
+  - PXD005514 -- "TUMOUR KINOME RE-WIRING GOVERNS RESISTANCE TO PALBOCICLIB..."
+  - PXD006638 -- "An OMICS perspective on N-terminal Methionine Excision"
+
+### FTP path pattern
+
+    ftp://ftp.pride.ebi.ac.uk/pride/data/archive/YYYY/MM/PXDxxxxxx/
+
+---
+
+## Day 3 -- Web Tools (next)
+
+### To check
 
 - LFQ-Analyst -- https://analyst-suites.org/apps/lfq-analyst-dev/
 - MSAID -- https://platform.msaid.io
-- ProteoArk -- https://proteoark.org
 - CURTAIN -- https://curtain.proteo.info
 - STRING -- https://string-db.org
 - Enrichr -- https://maayanlab.cloud/Enrichr/
 
-## License
+### To find out
 
-MIT
+- What input format each tool needs
+- What output each produces
+- Which ones work without login
+- Which ones keep data private
+
+---
+
+## Day 4 -- Import + QC (planned)
+
+### To check
+
+- pandas read proteinGroups.txt
+- MSnbase read mzML
+- limma normalizeBetweenArrays
+- Filter: Reverse, Potential contaminant, Only identified by site
+
+---
+
+## Day 5 -- Differential Expression (planned)
+
+### To check
+
+- limma lmFit + eBayes
+- BH correction
+- Volcano plot
+
+---
+
+## Day 6 -- Enrichment (planned)
+
+### To check
+
+- clusterProfiler enrichGO
+- STRING network
+- pheatmap heatmap
+
+---
+
+## Day 7 -- Report (planned)
+
+### To check
+
+- R Markdown
+- renv::snapshot()
+- Git tag v1.0.0
+
+---
+
+## Scripts
+
+    scripts/00_setup.sh              # Conda env setup
+    scripts/01_pride_query.py        # PRIDE v3 protein -> projects
+    scripts/02_download.sh           # FTP dataset download
+    scripts/03_pyopenms_intro.py     # In-silico trypsin digestion
+
+## Warnings to ignore
+
+- `mzR has been built against a different Rcpp version` -- harmless
+- `Determination of memory status is not supported` -- pyOpenMS on ARM
