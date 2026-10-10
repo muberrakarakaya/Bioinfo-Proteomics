@@ -190,3 +190,31 @@ Apple Silicon: needed CONDA_SUBDIR=osx-64 + Rosetta 2.
 
 - `mzR has been built against a different Rcpp version` -- harmless
 - `Determination of memory status is not supported` -- pyOpenMS on ARM
+---
+
+## Extended Plan (Days 8-14): Structure + Docking + MD
+
+### Day 8 -- Protein structure
+- Sources: RCSB PDB, AlphaFold DB, PDBe
+- Tools: requests, pdb-tools, PDBFixer
+
+### Day 9 -- Ligand retrieval
+- Sources: PubChem, ZINC20, ChEMBL
+- Tools: requests, openbabel, meeko
+
+### Day 10 -- Docking
+- Tool: AutoDock Vina
+- Env: conda create -n docking ...
+
+### Day 11 -- Web docking
+- CB-Dock2, SwissDock, HADDOCK
+
+### Day 12 -- MD setup
+- Tool: GROMACS
+- Env: conda create -n md ...
+
+### Day 13 -- MD run
+- Minimize -> NVT -> NPT -> production
+
+### Day 14 -- MD analysis
+- RMSD, RMSF, H-bonds, MM-PBSA
