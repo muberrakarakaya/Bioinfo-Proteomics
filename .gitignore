@@ -14,18 +14,22 @@ data/raw/*
 .Rproj.user
 renv/library/
 renv/staging/
-
 # Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 venv/
 .venv/
-
 # Operating system
 .DS_Store
 Thumbs.db
-
 # Temporary files
 *.log
 *.tmp
+
+# GBS data (downloadable from https://github.com/NeRveLabBCN/GBS-Proteomics)
+04-real-data/GBS/data/GBS_Proteomics_Raw_Github.csv
+04-real-data/GBS/data/SomaScan_Protein_Dictionary_Github.csv
+
+# Archived test pipeline (not needed in repo)
+archive/
