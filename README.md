@@ -13,9 +13,9 @@ Started: 10 Oct 2026
 |-----|-------|------|------|
 | 1 | Databases overview + setup | [x] | 9 Oct 2026 |
 | 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
-| 3 | Web tools (LFQ-Analyst, STRING) | [ ] | -- |
-| 4 | Import + QC + normalization | [ ] | -- |
-| 5 | Differential expression | [ ] | -- |
+| 3 | Import + QC + normalization | [ ] | 11 Oct 2026|
+| 4 | Differential expression | [ ] | -- |
+| 5 | Enrichment + visualization | [ ] | -- |
 | 6 | Enrichment + visualization | [ ] | -- |
 | 7 | Report + renv.lock | [ ] | -- |
 
