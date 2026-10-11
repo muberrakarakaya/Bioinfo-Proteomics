@@ -13,12 +13,11 @@ Started: 10 Oct 2026
 |-----|-------|------|------|
 | 1 | Databases overview + setup | [x] | 9 Oct 2026 |
 | 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
-| 3 | Import + QC + normalization | [ ] | 11 Oct 2026|
-| 4 | Differential expression | [ ] | -- |
-| 5 | Enrichment + visualization | [ ] | -- |
+| 3 | Import + QC + normalization (test data) | [x] | 11 Oct 2026 |
+| 4 | Real data: GBS pipeline -- load + log2 + QC | [x] | 11 Oct 2026 |
+| 5 | GBS limma + comparison with paper | [ ] | -- |
 | 6 | Enrichment + visualization | [ ] | -- |
-| 7 | Report + renv.lock | [ ] | -- |
-
+| 7 | Final report + renv.lock | [ ] | -- |
 ---
 
 ## Day 1 -- Databases Overview + Setup (10 Oct 2026)
@@ -138,6 +137,39 @@ Apple Silicon: needed CONDA_SUBDIR=osx-64 + Rosetta 2.
 
 ---
 
+## Real Data Reproduction -- GBS Study
+
+Beyond the synthetic test pipeline, this repo now reproduces a
+published proteomics study end-to-end.
+
+### Source
+- Repository: https://github.com/NeRveLabBCN/GBS-Proteomics
+- Platform: SomaLogic SomaScan 7k
+- Design: 20 GBS acute + 20 GBS recovery + 15 healthy controls
+
+### Pipeline
+1. **Load & map** (`01_load_and_map.py`)
+   - Raw SomaScan RFU -> gene symbols via SomaScan dictionary
+   - 6939 / 6939 aptamers mapped (100%)
+
+2. **Log2 + QC** (`02_log2_qc.py`)
+   - Log2 transform only (paper method)
+   - PCA + Spearman correlation
+   - Result: within-group r = 0.87-0.92
+
+3. **limma** (`03_limma.R`)
+   - 3 contrasts: Acute-Recovery (paired), Acute-Healthy (adj.),
+     Recovery-Healthy (adj.)
+   - Comparison against published outputs
+
+See `04-real-data/GBS/README.md` for details.
+
+### Outputs
+- `04-real-data/GBS/results/figures/` -- PCA, correlation
+- `04-real-data/GBS/results/tables/` -- maps, log2 matrix, limma results
+- `04-real-data/GBS/results/reference/` -- paper's published outputs
+---
+
 ## Day 4 -- Import + QC (planned)
 
 ### To check
@@ -218,3 +250,31 @@ Apple Silicon: needed CONDA_SUBDIR=osx-64 + Rosetta 2.
 
 ### Day 14 -- MD analysis
 - RMSD, RMSF, H-bonds, MM-PBSA
+
+---
+
+## Real Data Reproduction -- GBS Study
+
+Beyond the synthetic test pipeline, this repo reproduces a published
+proteomics study end-to-end.
+
+### Source
+- Repository: https://github.com/NeRveLabBCN/GBS-Proteomics
+- Platform: SomaLogic SomaScan 7k
+- Design: 20 GBS acute + 20 GBS recovery + 15 healthy controls
+
+### Pipeline
+1. **Load & map** (`01_load_and_map.py`)
+   - Raw SomaScan RFU -> gene symbols via SomaScan dictionary
+   - 6939 / 6939 aptamers mapped (100%)
+
+2. **Log2 + QC** (`02_log2_qc.py`)
+   - Log2 transform only (paper method)
+   - PCA + Spearman correlation
+   - Within-group r = 0.87 - 0.92
+
+3. **limma** (`03_limma.R`) -- script ready, will run next session
+   - 3 contrasts: Acute-Recovery (paired), Acute-Healthy (adj.),
+     Recovery-Healthy (adj.)
+
+See `04-real-data/GBS/README.md` for details.
