@@ -45,10 +45,22 @@ expr_AR <- t(as.matrix(dat_AR[, protein_cols]))
 design_AR <- model.matrix(~ 0 + Group, data = dat_AR)
 colnames(design_AR) <- sub("^Group", "", colnames(design_AR))
 
-fit_AR <- lmFit(expr_AR, design_AR, block = dat_AR$matching_ID)
-fit_AR <- eBayes(fit_AR)
+# Estimate intra-block correlation (required when using block)
+corfit_AR <- duplicateCorrelation(expr_AR, design_AR,
+                                  block = dat_AR$matching_ID)
+cat(sprintf("      Consensus correlation: %.3f\n", corfit_AR$consensus))
 
-res_AR <- topTable(fit_AR, coef = 1, number = Inf, adjust.method = "BH")
+fit_AR <- lmFit(expr_AR, design_AR,
+                block = dat_AR$matching_ID,
+                correlation = corfit_AR$consensus)
+
+# Define the contrast: Acute - Recovery
+contrast_AR <- makeContrasts(GBS_Acute - GBS_Recovery, levels = design_AR)
+fit_AR_contrast <- contrasts.fit(fit_AR, contrast_AR)
+fit_AR_contrast <- eBayes(fit_AR_contrast)
+
+res_AR <- topTable(fit_AR_contrast, coef = 1, number = Inf,
+                   adjust.method = "BH")
 res_AR$AptName <- rownames(res_AR)
 
 write.csv(res_AR, file.path(OUT, "limma_acute_vs_recovery_own.csv"),

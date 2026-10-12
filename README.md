@@ -15,7 +15,7 @@ Started: 10 Oct 2026
 | 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
 | 3 | Import + QC + normalization (test data) | [x] | 11 Oct 2026 |
 | 4 | Real data: GBS pipeline -- load + log2 + QC | [x] | 11 Oct 2026 |
-| 5 | GBS limma + comparison with paper | [ ] | -- |
+| 5 | GBS limma + volcano plots | [x] | 12 Oct 2026 |
 | 6 | Enrichment + visualization | [ ] | -- |
 | 7 | Final report + renv.lock | [ ] | -- |
 ---
@@ -157,12 +157,15 @@ published proteomics study end-to-end.
    - PCA + Spearman correlation
    - Result: within-group r = 0.87-0.92
 
-3. **limma** (`03_limma.R`)
+3. **limma** (`03_limma.R`) -- DONE
    - 3 contrasts: Acute-Recovery (paired), Acute-Healthy (adj.),
      Recovery-Healthy (adj.)
-   - Comparison against published outputs
+   - Result: 40 / 257 / 442 significant proteins
+   - logFC Spearman vs paper: **1.000 / 0.959 / 1.000**
 
-See `04-real-data/GBS/README.md` for details.
+4. **Volcano plots** (`04_volcano.py`) -- DONE
+   - Top hits: SAA1, APOC1, C4A/C4B, IDH1, ACP5, L1CAM
+   - Key insight: persistent molecular signature in recovery
 
 ### Outputs
 - `04-real-data/GBS/results/figures/` -- PCA, correlation
