@@ -15,8 +15,8 @@ Started: 10 Oct 2026
 | 2 | PRIDE / PX API + download | [x] | 10 Oct 2026 |
 | 3 | Import + QC + normalization (test data) | [x] | 11 Oct 2026 |
 | 4 | Real data: GBS pipeline -- load + log2 + QC | [x] | 11 Oct 2026 |
-| 5 | GBS limma + volcano plots | [x] | 12 Oct 2026 |
-| 6 | Enrichment + visualization | [ ] | -- |
+| 5 | GBS limma + volcano plots + enrichment | [x] | 13 Oct 2026 |
+| 6 | Final report + reproducibility bundle | [ ] | -- |
 | 7 | Final report + renv.lock | [ ] | -- |
 ---
 
