@@ -16,8 +16,7 @@ Started: 9 Oct 2026.
 | 4 | Real data: GBS pipeline -- load + log2 + QC | [x] | 11 Oct 2026 |
 | 5 | GBS limma + volcano + enrichment | [x] | 13 Oct 2026 |
 | 6 | Final report + reproducibility (GBS v1.0.0) | [x] | 15 Oct 2026 |
-| 7 | Atlas repolarına geçiş (AD-PD-ADHD) | [ ] | -- |
-| 8 | Docking + MD (FroDock, GROMACS) | [ ] | -- |
+| 7 | MD simulation + AutoDock docking (new target) | [ ] | -- |
 
 ---
 
@@ -147,55 +146,44 @@ Tagged **v1.0.0** on 15 Oct 2026.
 
 ---
 
-## Next Plan -- Atlas Research + Docking/MD
+## Next Plan -- MD Simulation + AutoDock Docking
 
-### Atlas Repositories (AD-PD-ADHD cross-talk)
+A new module for structure-based drug design using terminal tools only
+(no web platforms).
 
-Four existing repositories under `~/Desktop/atlas/`:
+### Planned Pipeline
 
-| Repository | Focus | Status |
+| Step | Tool | Purpose |
 |---|---|---|
-| Amyloid-Beta-Research | Aβ42 + α-Syn MD | Published |
-| D2DR-Research | DRD2/DRD3/DRD4 MD | Published |
-| AD-ADHD-Molecular-Integration | FRODOCK docking (12 jobs) | Published |
-| ATLAS-Database-Exploration | ATLAS learning | Published |
+| 1 | RCSB API + `requests` | Download protein structure (PDB) |
+| 2 | `PDBFixer` + `pdb-tools` | Clean structure, add missing atoms |
+| 3 | `openbabel` + `meeko` | Prepare ligand (PDBQT) |
+| 4 | AutoDock Vina | Docking, binding affinity |
+| 5 | `PyMOL` / `PLIP` | Analyze binding site |
+| 6 | GROMACS | MD simulation (minimize -> NVT -> NPT -> prod) |
+| 7 | `MDAnalysis` + `gmx_MMPBSA` | RMSD, RMSF, H-bonds, MM-PBSA |
+| 8 | `matplotlib` + `PyMOL` | Publication-ready figures |
 
-**Goal:** Create a central `ATLAS-Research-Hub` connecting all four,
-unified under the AD-PD-ADHD cross-talk hypothesis.
+### Location
 
-### Docking + MD (Days 8-14)
+    Bioinfo-Proteomics/
+    `-- 05-md-docking/
+        |-- 01-protein-prep/     # PDB download, cleaning
+        |-- 02-ligand-prep/      # Ligand from PubChem, PDBQT
+        |-- 03-docking/          # AutoDock Vina run, poses
+        |-- 04-md-setup/         # GROMACS system build
+        |-- 05-md-run/           # Minimize, NVT, NPT, production
+        |-- 06-md-analysis/      # RMSD, RMSF, MM-PBSA
+        `-- 07-figures/          # Final images
 
-- **Day 8** -- Protein structure (RCSB PDB, AlphaFold DB)
-- **Day 9** -- Ligand retrieval (PubChem, ZINC20)
-- **Day 10** -- Docking (AutoDock Vina / FroDock)
-- **Day 11** -- Web docking cross-validation (CB-Dock2, SwissDock)
-- **Day 12** -- MD setup (GROMACS)
-- **Day 13** -- MD run (minimize -> NVT -> NPT -> production)
-- **Day 14** -- MD analysis (RMSD, RMSF, MM-PBSA)
+### Target
 
----
+To be decided. Requirements:
+- Protein with known PDB structure
+- At least one known or predicted ligand
+- Biological relevance to a disease of interest
 
-## Scripts
+### Status
 
-    scripts/00_setup.sh              # Conda env setup
-    scripts/01_pride_query.py        # PRIDE v3 protein -> projects
-    scripts/02_download.sh           # FTP dataset download
-    scripts/03_pyopenms_intro.py     # In-silico trypsin digestion
+Module skeleton created, target selection pending.
 
----
-
-## Warnings to ignore
-
-- `mzR has been built against a different Rcpp version` -- harmless
-- `Determination of memory status is not supported` -- pyOpenMS on ARM
-- `gseapy` requires Rust compiler when building from source; use
-  `pip install gseapy --only-binary :all:` to get a prebuilt wheel
-
----
-
-## Environment Notes
-
-- **macOS**: PATH fix added to `~/.zshrc` (ensures `/usr/bin` is always
-  available even after conda activation)
-- **GitHub auth**: Use Personal Access Token (PAT) or SSH key;
-  password authentication is not supported for Git operations
