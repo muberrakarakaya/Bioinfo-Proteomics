@@ -1,0 +1,14 @@
+receptor = 05-md-docking/03-docking/egfr_receptor.pdbqt
+ligand = 05-md-docking/03-docking/erlotinib_ligand.pdbqt
+
+center_x = 22.014
+center_y = 0.253
+center_z = 52.794
+
+size_x = 22.0
+size_y = 22.0
+size_z = 22.0
+
+exhaustiveness = 16
+num_modes = 9
+energy_range = 4
