@@ -48,3 +48,21 @@ archive/
 # renv local library (not version controlled)
 04-real-data/GBS/renv/
 04-real-data/GBS/.Rprofile
+
+# PDB structures (downloaded from RCSB, regenerable)
+05-md-docking/**/raw/*.pdb
+05-md-docking/**/raw/*.cif
+
+# GROMACS large outputs (regenerable)
+05-md-docking/**/*.xtc
+05-md-docking/**/*.trr
+05-md-docking/**/*.edr
+05-md-docking/**/*.tpr
+05-md-docking/**/*.gro
+05-md-docking/**/*.cpt
+05-md-docking/**/*.log
+
+# Keep topology and parameters
+!05-md-docking/**/*.mdp
+!05-md-docking/**/*.top
+!05-md-docking/**/*.itp
