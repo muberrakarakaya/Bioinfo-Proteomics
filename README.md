@@ -16,7 +16,7 @@ Started: 9 Oct 2026.
 | 4 | Real data: GBS pipeline -- load + log2 + QC | [x] | 11 Oct 2026 |
 | 5 | GBS limma + volcano + enrichment | [x] | 13 Oct 2026 |
 | 6 | Final report + reproducibility (GBS v1.0.0) | [x] | 15 Oct 2026 |
-| 7 | MD simulation + AutoDock docking (new target) | [ ] | -- |
+| 7 | EGFR + Erlotinib docking (AutoDock Vina) | [x] | 15 Oct 2026 |
 
 ---
 
@@ -185,5 +185,6 @@ To be decided. Requirements:
 
 ### Status
 
-Module skeleton created, target selection pending.
+Docking complete (EGFR + Erlotinib, best -7.72 kcal/mol).
+Next: GROMACS MD simulation.
 
