@@ -66,3 +66,10 @@ archive/
 !05-md-docking/**/*.mdp
 !05-md-docking/**/*.top
 !05-md-docking/**/*.itp
+
+# Topology files (source, must be tracked)
+!05-md-docking/04-md-setup/topology/*.gro
+!05-md-docking/04-md-setup/topology/*.top
+!05-md-docking/04-md-setup/ligand_params/*.gro
+!05-md-docking/04-md-setup/ligand_params/*.itp
+!05-md-docking/04-md-setup/ligand_params/*.top
