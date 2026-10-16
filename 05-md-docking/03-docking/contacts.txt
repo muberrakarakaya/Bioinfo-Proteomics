@@ -1,0 +1,18 @@
+Contact residues (cutoff 4.0 A)
+Receptor: 05-md-docking/03-docking/egfr_receptor.pdbqt
+Ligand  : 05-md-docking/03-docking/best_pose.pdbqt
+Total contacts: 13
+
+A GLU 738  min_dist=2.708 A
+A LYS 721  min_dist=3.099 A
+A LEU 820  min_dist=3.211 A
+A THR 830  min_dist=3.252 A
+A ASP 831  min_dist=3.278 A
+A ALA 719  min_dist=3.376 A
+A THR 766  min_dist=3.444 A
+A PHE 699  min_dist=3.445 A
+A VAL 702  min_dist=3.490 A
+A MET 769  min_dist=3.771 A
+A GLY 695  min_dist=3.798 A
+A MET 742  min_dist=3.846 A
+A LEU 694  min_dist=3.849 A
