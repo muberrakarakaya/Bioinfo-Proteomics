@@ -1,0 +1,35 @@
+# Environment for MD simulation (GROMACS + acpype + analysis)
+# Create: conda env create -f envs/environment-md.yml
+# Activate: conda activate md
+
+name: md
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # Python core
+  - python=3.11
+  - pip
+
+  # Data science
+  - numpy>=1.24
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - scipy>=1.11
+
+  # MD simulation
+  - gromacs>=2023.0
+
+  # Ligand parametrization
+  - acpype>=2023.10
+  - ambertools>=23.0
+  - openbabel>=3.1
+
+  # Trajectory analysis
+  - mdanalysis>=2.6
+
+  # Pip-only
+  - pip:
+      - pyedr>=0.8
