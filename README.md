@@ -188,3 +188,48 @@ To be decided. Requirements:
 Docking complete (EGFR + Erlotinib, best -7.72 kcal/mol).
 Next: GROMACS MD simulation.
 
+---
+
+## Installation
+
+### Prerequisites
+
+- macOS 13+ (Apple Silicon or Intel) or Linux
+- [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or Miniforge
+- Git
+
+### Clone and Setup
+
+    git clone https://github.com/muberrakarakaya/Bioinfo-Proteomics
+    cd Bioinfo-Proteomics
+
+### Create Conda Environments
+
+Three environments are provided in `envs/`:
+
+    conda env create -f envs/environment-proteomics.yml
+    conda env create -f envs/environment-docking.yml
+    conda env create -f envs/environment-md.yml
+
+| Environment | File | Purpose |
+|---|---|---|
+| `proteomics` | `envs/environment-proteomics.yml` | PDB prep, GBS pipeline, R/Bioconductor |
+| `docking` | `envs/environment-docking.yml` | AutoDock Vina, meeko, RDKit, OpenBabel |
+| `md` | `envs/environment-md.yml` | GROMACS, acpype, MDAnalysis |
+
+### Activate
+
+    conda activate proteomics   # PDB prep, GBS analysis
+    conda activate docking      # Molecular docking
+    conda activate md           # MD simulation
+
+### Apple Silicon Note
+
+Some Bioconductor packages are not yet available for ARM64.
+If `environment-proteomics.yml` fails:
+
+    CONDA_SUBDIR=osx-64 conda env create -f envs/environment-proteomics.yml
+    conda activate proteomics
+    conda config --env --set subdir osx-64
+
+Requires Rosetta 2: `softwareupdate --install-rosetta --agree-to-license`
