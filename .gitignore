@@ -126,3 +126,11 @@ archive/
 !05-md-docking/04-md-setup/solvate/egfr.top
 !05-md-docking/04-md-setup/solvate/ERL_GMX.itp
 !05-md-docking/04-md-setup/solvate/*.mdp
+
+# Large equilibration gro files (regenerable)
+05-md-docking/04-md-setup/solvate/nvt.gro
+05-md-docking/04-md-setup/solvate/npt.gro
+05-md-docking/04-md-setup/solvate/md.gro
+
+# mdout.mdp is written by grompp (regenerable)
+05-md-docking/04-md-setup/solvate/mdout.mdp
