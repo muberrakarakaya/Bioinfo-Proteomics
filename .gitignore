@@ -73,3 +73,26 @@ archive/
 !05-md-docking/04-md-setup/ligand_params/*.gro
 !05-md-docking/04-md-setup/ligand_params/*.itp
 !05-md-docking/04-md-setup/ligand_params/*.top
+
+# Acpype intermediates (regenerable)
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/ANTECHAMBER_*
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/ATOMTYPE.INF
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/*.pkl
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/sqm.*
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/leap.log
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/rungmx.sh
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/*_OPLS.*
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/em.mdp
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/md.mdp
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/erlotinib_ligand.pdb
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/ERL_AC.lib
+05-md-docking/04-md-setup/ligand_params/ERL.acpype/ERL.mol2
+
+# System backups and GROMACS temp
+05-md-docking/04-md-setup/system/*.orig
+05-md-docking/04-md-setup/system/mdout.mdp
+05-md-docking/04-md-setup/system/*.tpr
+05-md-docking/04-md-setup/system/test.mdp
+
+# Ensure GRO files in md-setup are tracked (overrides earlier *.gro)
+!05-md-docking/04-md-setup/**/*.gro
