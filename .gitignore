@@ -96,3 +96,33 @@ archive/
 
 # Ensure GRO files in md-setup are tracked (overrides earlier *.gro)
 !05-md-docking/04-md-setup/**/*.gro
+
+# GROMACS backups and temp files
+#*#
+.#*
+*~
+
+# GROMACS outputs (regenerable)
+05-md-docking/04-md-setup/**/mdout.mdp
+05-md-docking/04-md-setup/**/*.trr
+05-md-docking/04-md-setup/**/*.edr
+05-md-docking/04-md-setup/**/*.xtc
+05-md-docking/04-md-setup/**/*.cpt
+05-md-docking/04-md-setup/**/*_prev.cpt
+05-md-docking/04-md-setup/**/*.tpr
+05-md-docking/04-md-setup/**/*.log
+05-md-docking/04-md-setup/**/state.cpt
+05-md-docking/04-md-setup/**/state_prev.cpt
+
+# Large solvated/ionized coordinates (regenerable from smaller source files)
+05-md-docking/04-md-setup/solvate/em.gro
+05-md-docking/04-md-setup/solvate/boxed.gro
+05-md-docking/04-md-setup/solvate/solvated.gro
+05-md-docking/04-md-setup/solvate/ionized.gro
+
+# Keep the essential topology + initial complex.gro
+!05-md-docking/04-md-setup/solvate/complex.gro
+!05-md-docking/04-md-setup/solvate/complex.top
+!05-md-docking/04-md-setup/solvate/egfr.top
+!05-md-docking/04-md-setup/solvate/ERL_GMX.itp
+!05-md-docking/04-md-setup/solvate/*.mdp

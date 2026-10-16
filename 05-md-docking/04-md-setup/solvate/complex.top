@@ -1,0 +1,29 @@
+; ====================================================
+; Complex topology: EGFR + Erlotinib
+; ====================================================
+
+; 1. Force field FIRST
+#include "amber99sb-ildn.ff/forcefield.itp"
+
+; 2. Ligand parameters (adds [atomtypes] + [moleculetype] ERL)
+#include "ERL_GMX.itp"
+
+; 3. Protein topology (no forcefield, only [moleculetype])
+#include "egfr.top"
+
+; 4. Water
+#include "amber99sb-ildn.ff/tip3p.itp"
+
+; 5. Ions
+#include "amber99sb-ildn.ff/ions.itp"
+
+; ====================================================
+[ system ]
+EGFR + Erlotinib in water
+
+[ molecules ]
+Protein_chain_A     1
+ERL                 1
+SOL         36256
+NA               113
+CL               105
