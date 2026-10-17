@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Radius of gyration (compactness)
-# Run after production MD completes.
+# Radius of gyration
 
 set -e
 cd ~/Desktop/Bioinfo-Proteomics/05-md-docking/04-md-setup/solvate
 
 echo "=== Radius of gyration ==="
-echo "Protein" | gmx gyrate \
+printf "Protein\n" | gmx gyrate \
     -s md.tpr \
     -f md.xtc \
     -o ../06-md-analysis/data/gyrate.xvg
