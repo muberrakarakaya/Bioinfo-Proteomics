@@ -134,3 +134,47 @@ archive/
 
 # mdout.mdp is written by grompp (regenerable)
 05-md-docking/04-md-setup/solvate/mdout.mdp
+
+# GROMACS backups (#file.1#)
+**/#*#
+
+# Backup files (.bak, .bak2)
+*.bak
+*.bak2
+
+# solvate_v2 large outputs (regenerable)
+05-md-docking/04-md-setup/solvate_v2/*.gro
+05-md-docking/04-md-setup/solvate_v2/*.xtc
+05-md-docking/04-md-setup/solvate_v2/*.trr
+05-md-docking/04-md-setup/solvate_v2/*.edr
+05-md-docking/04-md-setup/solvate_v2/*.log
+05-md-docking/04-md-setup/solvate_v2/*.tpr
+05-md-docking/04-md-setup/solvate_v2/*.cpt
+05-md-docking/04-md-setup/solvate_v2/*.h5
+05-md-docking/04-md-setup/solvate_v2/mdout.mdp
+
+# Keep important small files (override)
+!05-md-docking/04-md-setup/solvate_v2/complex.gro
+!05-md-docking/04-md-setup/solvate_v2/ERL_GMX.gro
+
+# acpype intermediates (regenerable)
+**/ERL.acpype/ANTECHAMBER_*
+**/ERL.acpype/ATOMTYPE.INF
+**/ERL.acpype/*.pkl
+**/ERL.acpype/sqm.*
+**/ERL.acpype/rungmx.sh
+**/ERL.acpype/*_OPLS.*
+**/ERL.acpype/ERL.mol2
+**/ERL.acpype/ERL_AC.lib
+**/ERL.acpype/em.mdp
+**/ERL.acpype/md.mdp
+**/ERL.acpype/erlotinib_docked.pdb
+**/ERL.acpype/erlotinib_docked_h.pdb
+
+# Backup and orig files
+*.orig
+*.bak
+*.bak2
+
+# Duplicate old ligand params (keep only ERL_h)
+05-md-docking/04-md-setup/ligand_params/ERL_docked/ERL.acpype/

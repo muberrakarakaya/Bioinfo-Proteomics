@@ -1,0 +1,13 @@
+; Complex topology: EGFR + Erlotinib (correct docking pose)
+#include "amber99sb-ildn.ff/forcefield.itp"
+#include "ERL_GMX.itp"
+#include "egfr.top"
+#include "amber99sb-ildn.ff/tip3p.itp"
+#include "amber99sb-ildn.ff/ions.itp"
+
+[ system ]
+EGFR + Erlotinib (docking pose) in water
+
+[ molecules ]
+Protein_chain_A     1
+ERL                 1

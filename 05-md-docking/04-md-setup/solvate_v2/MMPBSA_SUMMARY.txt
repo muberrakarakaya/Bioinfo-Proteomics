@@ -1,0 +1,26 @@
+=== MM-PBSA Analysis ===
+
+Input:
+  Trajectory: md_complex.xtc (5081 atoms)
+  Frames: 1-30 (0-0.3 ns, ligand still in pocket)
+  Model: GB (igb=5), salt 0.15 M
+
+Results:
+  ΔVDWAALS:   -44.18 kcal/mol
+  ΔEEL:       -19.82 kcal/mol
+  ΔEGB:       +35.65 kcal/mol
+  ΔESURF:      -6.32 kcal/mol
+  -----------------------------
+  ΔTOTAL:     -34.67 ± 4.34 kcal/mol
+
+Interpretation:
+  - Strong favorable interaction energy (in metastable state)
+  - But MM/GBSA overestimates (experimental ~-12 to -13)
+  - No entropy contribution (~+15-20 kcal/mol missing)
+  - Implicit solvent approximation
+  - Frames 0-0.3 ns only (before dissociation)
+
+Combined with MD:
+  - Docking found real favorable interactions
+  - But interactions not kinetically stable (ligand leaves in 1 ns)
+  - Thermodynamic favorable ≠ kinetic stable
