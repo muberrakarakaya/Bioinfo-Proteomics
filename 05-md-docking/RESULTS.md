@@ -57,3 +57,26 @@ This study demonstrates:
 ## Figures
 - `06-md-analysis/data/crystal_pose/comparison_plot.png`  side-by-side RMSD
 - `06-md-analysis/data/crystal_pose/rmsd_*.xvg`  raw data
+---
+
+## Attempt 3  Manual Mg Insertion (Failed)
+
+### What was tried:
+- Inserted 2 Mg ions manually using geometric coordinates (0.3 nm from ligand center).
+- Started 10 ns simulation.
+
+### Result:
+- **Ligand dissociated even faster** (20  at 1.5 ns).
+- Protein backbone remained stable (3.84  mean).
+
+### Why it failed:
+- **Manual Mg placement created steric clashes** and incorrect coordination geometry.
+- Mg in kinases requires an octahedral coordination with specific backbone carbonyls and water molecules.
+- Placing them arbitrarily destabilized the binding pocket, pushing the ligand out.
+
+### Key Lesson:
+> **Ions must be placed based on crystallographic evidence, not geometric guessing.**
+
+### Next Step (Attempt 4):
+- Use a crystal structure that contains both Mg and ATP/analog (e.g., PDB 1M14).
+- Align Erlotinib from 1M17 to 1M14 to inherit the correct Mg coordination.
