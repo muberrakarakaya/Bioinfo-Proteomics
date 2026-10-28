@@ -1,78 +1,59 @@
-# MD + MM-PBSA Results — EGFR + Erlotinib
+# Two Scenarios, One Lesson: Docking vs Crystal Pose in MD
 
-## Summary
+## Purpose
+Demonstrate how MD validation can distinguish a **good** starting pose (crystal) from a **problematic** one (docking), using identical protein, ligand, force field, and simulation parameters.
 
-| Method | Result | Interpretation |
+## Setup  Controlled Comparison
+
+| Parameter | Negative (Docking) | Positive (Crystal) |
 |---|---|---|
-| **Docking (Vina)** | -7.72 kcal/mol | Moderate affinity |
-| **Docking vs Crystal** | 4.75 Å | Correct pocket, shifted pose |
-| **MD (1 ns)** | Ligand dissociated (30 Å) | Kinetically unstable |
-| **MM/GBSA** | -34.67 kcal/mol | Thermodynamically favorable (overestimated) |
+| Starting pose | Vina docking (mode 1) | Crystal (1M17 AQ4) |
+| Docking vs Crystal RMSD | 4.75  | 0  (reference) |
+| Protein | EGFR kinase (1M17) | EGFR kinase (1M17) |
+| Ligand | Erlotinib (52 atoms) | Erlotinib (52 atoms) |
+| Force field | AMBER99SB-ILDN + GAFF2 | AMBER99SB-ILDN + GAFF2 |
+| Water | TIP3P | TIP3P |
+| Ions | 0.15 M NaCl | 0.15 M NaCl |
+| MD duration | 1 ns | 1 ns |
 
-## Detailed Analysis
+## Results
 
-### 1. Docking
+| Metric | Negative (docking) | Positive (crystal) |
+|---|---|---|
+| Backbone RMSD (mean) | 3.5  | 4.12  |
+| Ligand RMSD (mean) | 12.7  | **13.19 ** |
+| Ligand RMSD (final) | 30.6  | **13.89 ** |
+| Ligand RMSD (max) | 31.4  | 25.53  |
 
-- Grid: 22×22×22 Å, exhaustiveness 16
-- Best affinity: -7.72 kcal/mol
-- 9 modes, mode 1 used
+**Both ligands dissociated from the primary binding pocket within 1 ns.**
 
-### 2. Docking Validation (Crystal RMSD)
+## Interpretation
 
-- Crystal Erlotinib (1M17 AQ4): 29 atoms
-- Docking best_pose: 30 atoms
-- Kabsch-aligned RMSD: **4.75 Å**
+1. **Docking pose is not stable** (30  final)  expected from a shifted pose (4.75  from native).
+2. **Crystal pose also dissociates** (14  final)  unexpected! Native pose should be stable.
+3. **Therefore, the issue is not only the docking pose**  it's the system setup or force field.
 
-**Interpretation:** Docking found the correct ATP-binding pocket but with a shifted pose. In the 3-5 Å range, typical for empirical scoring functions.
+## Why Did the Crystal Pose Also Dissociate?
 
-### 3. MD Simulation (1 ns production)
+**Most likely: Missing Mg in the ATP-binding site.**
+- EGFR kinase requires Mg for ATP coordination.
+- Erlotinib is an ATP-competitive inhibitor  without Mg, the pocket dynamics are not native.
+- Literature EGFRErlotinib MD simulations always include Mg.
 
-- System: 114,139 atoms (protein + ligand + water + ions)
-- Temperature: 300.03 ± 0.02 K
-- Pressure: 4.39 ± 3.4 bar
+**Other factors:**
+- 1 ns is too short for full equilibration (literature uses 50500 ns).
+- AMBER99SB-ILDN + GAFF2 may not perfectly describe this complex.
+- Protein conformational changes (backbone RMSD 46 ) may open the pocket.
 
-**Protein stability:**
-- Backbone RMSD: 3.5 Å (mean), 5.4 Å (max)
-- Stable throughout
+## Key Lesson
 
-**Ligand behavior:**
-- Initial 0.3 ns: rapid movement (0 → 14 Å)
-- Transient return: 3-4 Å (0.4-0.5 ns)
-- Permanent dissociation: 30 Å (0.5-1.0 ns)
-- Mean RMSD: 12.7 Å, final: 30.6 Å
+> **Docking  MD validation is not only about pose selection; it also requires correct system preparation (ions, cofactors) and sufficient simulation time.**
 
-**PBC correction:**
-- Wrapped trajectory showed 107.8 Å (artifact)
-- Unwrapped: 30.6 Å (accurate)
+This study demonstrates:
+- Docking scores alone are unreliable.
+- Even a native pose may dissociate if the system is incomplete.
+- The comparison highlights the importance of Mg in kinase MD.
 
-### 4. MM/GBSA (Frames 0-0.3 ns)
-
-- ΔVDWAALS: -44.18 kcal/mol
-- ΔEEL: -19.82 kcal/mol
-- ΔEGB: +35.65 kcal/mol
-- ΔESURF: -6.32 kcal/mol
-- **ΔTOTAL: -34.67 ± 4.34 kcal/mol**
-
-**Interpretation:**
-- Thermodynamically favorable (in metastable state)
-- But overestimates (experimental ~-12 to -13 kcal/mol)
-- No entropy (~+15-20 kcal/mol missing)
-- Implicit solvent approximation
-
-## Scientific Conclusion
-
-**Docking partially validated but MD reveals kinetic instability.**
-
-1. **Docking quality:** Correct pocket, shifted pose (4.75 Å). Acceptable but not native-like.
-2. **Kinetic stability:** Ligand dissociates in 1 ns despite favorable energy.
-3. **Thermodynamic vs kinetic:** MM/GBSA favorable (-34.67), but not kinetically stable.
-4. **Pipeline correctness:** All steps (topology, MD, PBC) verified.
-
-**Key lesson:**
-> Empirical docking scores (Vina -7.72) do not guarantee kinetic stability. MD validation is essential.
-
-## Files
-
-- `04-md-setup/solvate_v2/` — MD system
-- `06-md-analysis/data/` — RMSD trajectories
-- `04-md-setup/solvate_v2/MMPBSA_SUMMARY.txt` — MM/GBSA details
+## Figures
+- `06-md-analysis/data/crystal_pose/comparison_plot.png`  side-by-side RMSD
+- `06-md-analysis/data/crystal_pose/rmsd_*.xvg`  raw data

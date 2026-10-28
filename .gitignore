@@ -178,3 +178,23 @@ archive/
 
 # Duplicate old ligand params (keep only ERL_h)
 05-md-docking/04-md-setup/ligand_params/ERL_docked/ERL.acpype/
+
+# Crystal pose MD (same rules as solvate_v2)
+05-md-docking/04-md-setup/crystal_pose_work/*.gro
+!05-md-docking/04-md-setup/crystal_pose_work/complex.gro
+!05-md-docking/04-md-setup/crystal_pose_work/ERL_GMX.gro
+!05-md-docking/04-md-setup/crystal_pose_work/egfr.gro
+05-md-docking/04-md-setup/crystal_pose_work/*.xtc
+05-md-docking/04-md-setup/crystal_pose_work/*.trr
+05-md-docking/04-md-setup/crystal_pose_work/*.edr
+05-md-docking/04-md-setup/crystal_pose_work/*.tpr
+05-md-docking/04-md-setup/crystal_pose_work/*.cpt
+05-md-docking/04-md-setup/crystal_pose_work/*.log
+05-md-docking/04-md-setup/crystal_pose_work/*.h5
+05-md-docking/04-md-setup/crystal_pose_work/mdout.mdp
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/ANTECHAMBER_*
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/*.pkl
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/sqm.*
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/leap.log
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/rungmx.sh
+05-md-docking/04-md-setup/crystal_pose_work/ERL.acpype/*_OPLS.*

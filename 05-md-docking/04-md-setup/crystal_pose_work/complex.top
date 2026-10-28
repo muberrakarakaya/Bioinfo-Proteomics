@@ -1,0 +1,16 @@
+; Crystal-pose Erlotinib + EGFR complex
+#include "amber99sb-ildn.ff/forcefield.itp"
+#include "ERL_GMX.itp"
+#include "egfr.top"
+#include "amber99sb-ildn.ff/tip3p.itp"
+#include "amber99sb-ildn.ff/ions.itp"
+
+[ system ]
+EGFR + Erlotinib (crystal pose) in water
+
+[ molecules ]
+Protein_chain_A     1
+ERL                 1
+SOL         36273
+NA               113
+CL               105
