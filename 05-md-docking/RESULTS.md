@@ -80,3 +80,32 @@ This study demonstrates:
 ### Next Step (Attempt 4):
 - Use a crystal structure that contains both Mg and ATP/analog (e.g., PDB 1M14).
 - Align Erlotinib from 1M17 to 1M14 to inherit the correct Mg coordination.
+---
+
+## Summary of MD Validation Attempts & Decision to Halt
+
+### Attempt 1: Docking Pose (No Mg)
+- **Result:** Ligand dissociated (30 ).
+- **Lesson:** Docking pose was not kinetically stable.
+
+### Attempt 2: Crystal Pose (No Mg)
+- **Result:** Ligand dissociated (14 ).
+- **Lesson:** Native pose also failed without cofactors. Missing Mg was hypothesized as the cause.
+
+### Attempt 3: Crystal Pose + Manual Mg
+- **Result:** Ligand dissociated faster (20  at 1.5 ns).
+- **Lesson:** Arbitrary Mg placement caused steric clashes. Crystallographic coordination is required.
+
+### Attempt 4: Positive Control (Trypsin + Benzamidine)
+- **Result:** Failed at ligand parameterization (acpype) due to odd electron count (net charge +1).
+- **Lesson:** Setting up new MD systems requires meticulous ligand preparation and QM parameterization.
+
+### Final Decision: Halt MD Simulations
+**Rationale:**
+Molecular Dynamics is highly sensitive to system preparation (ions, cofactors, protonation, force fields). For this 7-day learning path, the goal was to demonstrate the *concept* of MD validation. The exercises successfully highlighted:
+1. PBC artifacts in trajectory analysis.
+2. The critical role of Mg in kinase active sites.
+3. The limitations of empirical docking scores.
+
+Rather than spending weeks perfecting a single MD system, we will document these findings and pivot back to the core proteomics and docking analyses. The repository now serves as an excellent case study for "Why MD validation is hard."
+
