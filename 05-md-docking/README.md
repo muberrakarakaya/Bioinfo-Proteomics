@@ -703,5 +703,5 @@ All scripts in this repository are released under the MIT License.
 
 ## Author
 
-M??berra Karakaya (2026)
+Müberra Karakaya (2026)
 GitHub: [@muberrakarakaya](https://github.com/muberrakarakaya)
